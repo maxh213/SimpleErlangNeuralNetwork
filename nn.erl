@@ -36,21 +36,19 @@
 	]).
 
 start() ->
-	random:seed(now()),
-	random:seed(now()),
 	StartingWeights = getRandomStartingSynapticWeights(length(hd(?TRAINING_INPUTS))),
 	FinalSynapticWeights = trainWeights(?TRAINING_INPUTS, ?TRAINING_OUTPUTS, StartingWeights, ?ITERATIONS),
 	think([0, 1, 1, 0], FinalSynapticWeights).
 
 %gets starting weights the same size as the training input sets
 getRandomStartingSynapticWeights(N) ->
-	getRandomStartingSynapticWeights([random:uniform() - random:uniform()], N-1).
+	getRandomStartingSynapticWeights([rand:uniform() - rand:uniform()], N-1).
 
 getRandomStartingSynapticWeights(Weights, 0) ->
 	Weights;
 
 getRandomStartingSynapticWeights(Weights, N) ->
-	getRandomStartingSynapticWeights(Weights ++ [random:uniform() - random:uniform()], N-1).
+	getRandomStartingSynapticWeights(Weights ++ [rand:uniform() - rand:uniform()], N-1).
 
 trainWeights(TrainingInputs, TrainingOutputs, SynapticWeights, N)->
 	trainWeights(TrainingInputs, TrainingOutputs, SynapticWeights, 0, N).
